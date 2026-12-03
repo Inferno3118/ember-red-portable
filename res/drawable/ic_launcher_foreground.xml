@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer dark octagonal crest frame (safe zone 22..86) -->
+    <path
+        android:fillColor="#161214"
+        android:pathData="M41,22 L67,22 L86,41 L86,67 L67,86 L41,86 L22,67 L22,41 Z" />
+
+    <!-- Top Crimson half (#D92318) -->
+    <path
+        android:fillColor="#D92318"
+        android:pathData="M42.5,25.5 L65.5,25.5 L82.5,42.5 L82.5,51.5 L25.5,51.5 L25.5,42.5 Z" />
+
+    <!-- Bottom Titanium Silver half (#D8DEE9) -->
+    <path
+        android:fillColor="#D8DEE9"
+        android:pathData="M25.5,56.5 L82.5,56.5 L82.5,65.5 L65.5,82.5 L42.5,82.5 L25.5,65.5 Z" />
+
+    <!-- Dark center divider bar (#161214) -->
+    <path
+        android:fillColor="#161214"
+        android:pathData="M23,51 L85,51 L85,57 L23,57 Z" />
+
+    <!-- Stylized golden-amber pixel/faceted flame emblem (#FF8C00 outer) -->
+    <path
+        android:fillColor="#FF8C00"
+        android:pathData="M54,30 L61,39 L59,43 L65,49 L62,58 L54,64 L46,58 L43,49 L49,43 L47,39 Z" />
+
+    <!-- Inner bright gold flame (#FFD700) -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M54,36 L58,43 L56,46 L60,51 L54,59 L48,51 L52,46 L50,43 Z" />
+
+    <!-- Glowing diamond center latch -->
+    <path
+        android:fillColor="#161214"
+        android:pathData="M54,46.5 L61.5,54 L54,61.5 L46.5,54 Z" />
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M54,49 L59,54 L54,59 L49,54 Z" />
+    <path
+        android:fillColor="#FFF5B8"
+        android:pathData="M54,51 L56.5,54 L54,57 L51.5,54 Z" />
+</vector>

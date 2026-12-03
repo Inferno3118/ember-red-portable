@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+def signingProps = new Properties()
+def signingPropsFile = rootProject.file('signing.properties')
+if (signingPropsFile.exists()) {
+    signingPropsFile.withInputStream { signingProps.load(it) }
+}
+
+android {
+    namespace 'project.red.portable.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'project.red.portable.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(signingProps.getProperty('storeFile', '../ember_release.jks'))
+            storePassword signingProps.getProperty('storePassword', System.getenv('EMBER_KS_PASS') ?: '')
+            keyAlias signingProps.getProperty('keyAlias', 'ember_release')
+            keyPassword signingProps.getProperty('keyPassword', System.getenv('EMBER_KEY_PASS') ?: '')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), '../proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path '../CMakeLists.txt'
+        }
+    }
+}

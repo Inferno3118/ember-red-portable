@@ -1,0 +1,22 @@
+# Build & Gradle outputs
+build/
+.gradle/
+app/build/
+*.apk
+*.aab
+*.idsig
+*.o
+*.so
+apk_root/
+
+# IDE & local environment
+.idea/
+*.iml
+local.properties
+.DS_Store
+
+# Keystores & signing credentials
+*.jks
+*.keystore
+*.p12
+signing.properties
