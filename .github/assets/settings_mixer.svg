@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 576" width="1280" height="576">
+  <rect width="1280" height="576" fill="#0A0C10"/>
+  <rect x="240" y="16" width="800" height="544" fill="#18221C"/>
+  <rect x="220" y="48" width="840" height="480" rx="22" fill="#141820" fill-opacity="0.94" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2"/>
+  <text x="640" y="96" text-anchor="middle" font-family="monospace" font-size="26" font-weight="bold" fill="#FFFFFF">BUTTON SETTINGS</text>
+
+  <!-- Opacity -->
+  <text x="275" y="156" font-family="monospace" font-size="20" fill="#EBF0F5">OPACITY: 78%</text>
+  <rect x="690" y="124" width="140" height="48" rx="10" fill="#224488" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="760" y="156" text-anchor="middle" font-family="monospace" font-size="22" fill="#FFFFFF">-</text>
+  <rect x="850" y="124" width="140" height="48" rx="10" fill="#224488" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="920" y="156" text-anchor="middle" font-family="monospace" font-size="22" fill="#FFFFFF">+</text>
+
+  <!-- Color -->
+  <text x="275" y="218" font-family="monospace" font-size="20" fill="#EBF0F5">COLOR: SLATE</text>
+  <rect x="690" y="186" width="140" height="48" rx="10" fill="#333333" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="760" y="218" text-anchor="middle" font-family="monospace" font-size="22" fill="#FFFFFF">&lt;</text>
+  <rect x="850" y="186" width="140" height="48" rx="10" fill="#333333" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="920" y="218" text-anchor="middle" font-family="monospace" font-size="22" fill="#FFFFFF">&gt;</text>
+
+  <!-- Scale -->
+  <text x="275" y="280" font-family="monospace" font-size="20" fill="#EBF0F5">SCALE: 100%</text>
+  <rect x="690" y="248" width="140" height="48" rx="10" fill="#224488" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="760" y="280" text-anchor="middle" font-family="monospace" font-size="22" fill="#FFFFFF">-</text>
+  <rect x="850" y="248" width="140" height="48" rx="10" fill="#224488" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="920" y="280" text-anchor="middle" font-family="monospace" font-size="22" fill="#FFFFFF">+</text>
+
+  <!-- Haptic / Layout / Reset -->
+  <rect x="275" y="314" width="225" height="52" rx="10" fill="#226633" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="387" y="347" text-anchor="middle" font-family="monospace" font-size="18" fill="#FFFFFF">HAPTIC:ON</text>
+  <rect x="520" y="314" width="240" height="52" rx="10" fill="#226633" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="640" y="347" text-anchor="middle" font-family="monospace" font-size="18" fill="#FFFFFF">LAYOUT</text>
+  <rect x="780" y="314" width="210" height="52" rx="10" fill="#554422" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="885" y="347" text-anchor="middle" font-family="monospace" font-size="18" fill="#FFFFFF">RESET</text>
+
+  <!-- Custom Music Folder -->
+  <rect x="275" y="382" width="585" height="52" rx="10" fill="#225544" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="567" y="415" text-anchor="middle" font-family="monospace" font-size="18" fill="#FFFFFF">MUSIC: 12 TRACKS</text>
+  <rect x="880" y="382" width="110" height="52" rx="10" fill="#882222" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="935" y="415" text-anchor="middle" font-family="monospace" font-size="18" fill="#FFFFFF">X</text>
+
+  <!-- Bottom Row -->
+  <rect x="275" y="450" width="385" height="56" rx="14" fill="#224466" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="467" y="485" text-anchor="middle" font-family="monospace" font-size="18" fill="#FFFFFF">ABOUT / LICENSES</text>
+  <rect x="680" y="450" width="310" height="56" rx="14" fill="#552222" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="835" y="485" text-anchor="middle" font-family="monospace" font-size="20" fill="#FFFFFF">CLOSE</text>
+</svg>

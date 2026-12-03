@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#8C1610"/>
+      <stop offset="55%" stop-color="#2E0B0E"/>
+      <stop offset="100%" stop-color="#120C0E"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF8C00"/>
+      <stop offset="50%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#FF8C00"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="220" rx="18" fill="url(#bg)"/>
+  <rect x="2" y="2" width="1196" height="216" rx="16" fill="none" stroke="#D92318" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="340" y="148" width="520" height="3" rx="1.5" fill="url(#accent)" opacity="0.85"/>
+  <text x="600" y="96" text-anchor="middle" font-family="monospace, 'Courier New', sans-serif" font-size="48" font-weight="bold" letter-spacing="4" fill="#FFFFFF">EMBER RED PORTABLE</text>
+  <text x="600" y="132" text-anchor="middle" font-family="monospace, 'Courier New', sans-serif" font-size="18" letter-spacing="2" fill="#D8DEE9">PORTABLE ANDROID GBA ENGINE &amp; LIVE EWRAM COMPANION</text>
+  <text x="600" y="182" text-anchor="middle" font-family="monospace, 'Courier New', sans-serif" font-size="14" letter-spacing="1.5" fill="#FFB347">mGBA 0.11.0 (MPL-2.0)  •  ARM64-V8A  •  R8 HARDENED  •  BYO BACKUP</text>
+</svg>
