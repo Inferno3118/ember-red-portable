@@ -95,9 +95,6 @@ static size_t ring_count(PcmRing* ring) {
     return c;
 }
 
-/* =========================================================================
- * Global Audio & Music State
- * ========================================================================= */
 static PcmRing g_gba_ring;
 static PcmRing g_music_ring;
 static double  g_gba_phase = 0.0;

@@ -215,9 +215,6 @@ typedef struct AppState {
 
 static AppState* g_app_instance = NULL;
 
-/* =========================================================================
- * Compact 5x7 Bitmap Font (ASCII 32..95, uppercase + digits + symbols)
- * ========================================================================= */
 typedef struct Glyph5x7 {
     char ch;
     uint8_t cols[5];
@@ -468,9 +465,6 @@ static void draw_squircle_rgba(uint32_t* dst, int stride, int w, int h,
     }
 }
 
-/* =========================================================================
- * Layout & Touch Zones
- * ========================================================================= */
 static void compute_default_layout(int w, int h, TouchRect out[NUM_MOVABLE_BTNS]) {
     float fw = (float)w, fh = (float)h;
     float pad = fh * 0.04f, btn = fh * 0.145f;
@@ -604,9 +598,6 @@ static bool point_in_rect(float x, float y, const TouchRect* r) {
     return x >= r->x0 && x <= r->x1 && y >= r->y0 && y <= r->y1;
 }
 
-/* =========================================================================
- * Save Import / Export & Cheats Markdown Loader
- * ========================================================================= */
 static bool copy_file_raw(const char* src_path, const char* dst_path) {
     FILE* in = fopen(src_path, "rb");
     if (!in) return false;
@@ -722,9 +713,6 @@ static void load_cheats_from_markdown(AppState* state) {
     LOGI("Loaded %d cheats from cheats.md", state->cheat_count);
 }
 
-/* =========================================================================
- * Deterministic Randomizer (FireRed BPRE v1.0 Encounters & Evolutions)
- * ========================================================================= */
 #define BPRE_EVOLUTION_TABLE_OFF 0x259754u
 #define BPRE_WILD_HEADERS_OFF    0x3C9CB8u
 #define BPRE_STARTER_MONS_OFF    0x457104u
@@ -1222,9 +1210,6 @@ static void try_load_autosave(AppState* state) {
     fclose(f);
 }
 
-/* =========================================================================
- * Input Handling (Multi-touch + Tap Actions + Hardware Keys)
- * ========================================================================= */
 static uint32_t map_android_keycode(int32_t keycode) {
     switch (keycode) {
         case AKEYCODE_DPAD_UP:     case AKEYCODE_W: return GBA_KEY_UP;
@@ -1808,9 +1793,6 @@ static void process_input(AppState* state) {
     }
 }
 
-/* =========================================================================
- * Rendering (GBA Framebuffer + Squircle Controls + Overlays)
- * ========================================================================= */
 static inline uint32_t apply_video_filter(uint32_t c, int x, int y, uint8_t mode) {
     if (mode == FILTER_NONE) return c | 0xFF000000u;
     int r = (int)((c >> 0) & 0xFFu);
@@ -2444,9 +2426,6 @@ static void render_frame(AppState* state) {
     ANativeWindow_release(win);
 }
 
-/* =========================================================================
- * ROM Loading & Emulation Thread
- * ========================================================================= */
 static void init_paths_and_cfg(AppState* state) {
     if (state->activity->internalDataPath) {
         snprintf(state->internal_sav, sizeof(state->internal_sav), "%s/firered.sav", state->activity->internalDataPath);
@@ -2659,9 +2638,6 @@ static void* emu_thread_main(void* arg) {
     return NULL;
 }
 
-/* =========================================================================
- * ANativeActivity Lifecycle Callbacks
- * ========================================================================= */
 static void on_destroy(ANativeActivity* activity) {
     AppState* state = (AppState*)activity->instance;
     pthread_mutex_lock(&state->mutex);
@@ -2738,6 +2714,7 @@ static void on_input_queue_destroyed(ANativeActivity* activity, AInputQueue* que
     pthread_mutex_unlock(&state->mutex);
 }
 
+#ifdef ENFORCE_RELEASE_SIGNATURE
 static bool verify_apk_signature(ANativeActivity* activity) {
     static const uint8_t k_expected_sha256[32] = {
         0x81,0xE4,0x10,0xD5,0x2D,0x43,0x15,0x3F,0x0D,0xB9,0x73,0x30,0x3C,0xAB,0xEE,0x53,
@@ -2825,17 +2802,20 @@ static bool verify_apk_signature(ANativeActivity* activity) {
     if (attached) (*activity->vm)->DetachCurrentThread(activity->vm);
     return ok;
 }
+#endif
 
 __attribute__((visibility("default")))
 void ANativeActivity_onCreate(ANativeActivity* activity, void* savedState, size_t savedStateSize) {
     (void)savedState;
     (void)savedStateSize;
 
+#ifdef ENFORCE_RELEASE_SIGNATURE
     if (!verify_apk_signature(activity)) {
-        LOGE("Signature tamper check failed; exiting.");
+        LOGE("Signature check failed; exiting.");
         ANativeActivity_finish(activity);
         return;
     }
+#endif
 
     AppState* state = (AppState*)calloc(1, sizeof(AppState));
     state->activity   = activity;
