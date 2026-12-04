@@ -12,6 +12,8 @@
 
 **Ember Red Portable** (`project.red.portable.app`) is an Android `NativeActivity` frontend for **mGBA 0.11.0** with an integrated EWRAM overlay for Pokemon FireRed. It was built to keep everything needed for a FireRed playthrough in one lightweight app instead of juggling bloated multi-system emulators and external companion tools. No ROMs, BIOS images, or game assets are included; you supply your own `BPRE` `.gba` backup via Android's file picker.
 
+[![Download APK](https://img.shields.io/badge/Download_APK-v1.0.0-D92318?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Inferno3118/ember-red-portable/releases)
+
 ## Screenshots
 
 <table>
